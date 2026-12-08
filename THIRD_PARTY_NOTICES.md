@@ -11,8 +11,9 @@ executable also contains the following third-party components.
 * License: dual-licensed under the GNU Lesser General Public License v3 and the GNU
   General Public License v2. lobbyguard uses it under the **LGPL v3**.
 * Source code: <https://github.com/basil00/WinDivert>
-* License texts: <https://www.gnu.org/licenses/lgpl-3.0.txt>,
-  <https://www.gnu.org/licenses/gpl-3.0.txt>
+* License texts: [`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt) and the GNU GPL
+  v3 it builds on, [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt). Both are also
+  in the release zip.
 
 The two files are stored in [`vendor/windivert/`](vendor/windivert/) and embedded
 in `lobbyguard.exe`. At start-up they are written unchanged to a `windivert`

@@ -1,0 +1,7 @@
+/target
+config.toml
+rockstar_ranges.cache
+/WinDivert.dll
+/WinDivert64.sys
+/dist
+/windivert

@@ -1,0 +1,36 @@
+[package]
+name = "lobbyguard"
+version = "0.1.0"
+edition = "2021"
+description = "Session firewall for GTA Online (Legacy, PC) built on the WinDivert driver"
+license = "MIT"
+authors = ["JannickDEV"]
+repository = "https://github.com/JannickDEV/lobbyguard"
+readme = "README.md"
+keywords = ["gta", "firewall", "windivert", "gta-online"]
+publish = false
+
+[[bin]]
+name = "lobbyguard"
+path = "src/main.rs"
+# The binary embeds a requireAdministrator manifest, so its (empty) test
+# harness couldn't start unelevated. All tests live in the library.
+test = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+# Pinned: egui's API changes between minor versions.
+eframe = "=0.29.1"
+egui = "=0.29.1"
+egui_extras = "=0.29.1"
+libloading = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+ureq = { version = "2", features = ["json"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

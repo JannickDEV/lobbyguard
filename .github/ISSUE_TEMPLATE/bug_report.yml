@@ -1,0 +1,48 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove IP addresses of other players from logs and screenshots before posting.
+  - type: input
+    id: version
+    attributes:
+      label: lobbyguard version
+      description: Shown next to the logo in the top-left corner.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Solo, Friends only, Lock lobby, Blacklist, Open, Not filtering]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: notice
+    attributes:
+      label: Error notice or Activity log
+      description: The red notice text, or the relevant lines from the Activity tab.
+      render: text
+  - type: textarea
+    id: other
+    attributes:
+      label: Other network tools
+      description: VPNs, other firewalls or tools that use WinDivert (e.g. the old Guardian).

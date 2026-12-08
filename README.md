@@ -1,49 +1,86 @@
-<h1 align="center">lobbyguard</h1>
-
 <p align="center">
-  <b>A modern session firewall for GTA Online (Legacy, PC).</b><br>
-  Play public sessions alone, with friends only, or lock the lobby you're in.
+  <img src="docs/images/banner.png" alt="lobbyguard: session firewall for GTA Online, Legacy PC" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/JannickDEV/lobbyguard/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JannickDEV/lobbyguard?color=ff3d81"></a>
-  <a href="https://github.com/JannickDEV/lobbyguard/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JannickDEV/lobbyguard/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff9a3d"></a>
-  <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-555">
+  <a href="https://github.com/JannickDEV/lobbyguard/releases/latest"><b>Download</b></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#modes">Modes</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="https://github.com/JannickDEV/lobbyguard/issues/new/choose">Report a bug</a>
 </p>
 
-lobbyguard filters GTA Online's peer-to-peer UDP traffic, so other players can't
-join or stay in your session, while Rockstar's servers and Social Club keep working.
-It's a native Rust replacement for the old Python *Guardian*, with a real
-desktop window, live player list and up-to-date Rockstar server ranges.
+<p align="center">
+  <a href="https://github.com/JannickDEV/lobbyguard/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JannickDEV/lobbyguard?style=flat-square&labelColor=17131d&color=ff3d81&label=release"></a>
+  <a href="https://github.com/JannickDEV/lobbyguard/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/JannickDEV/lobbyguard/total?style=flat-square&labelColor=17131d&color=ff6a5f&label=downloads"></a>
+  <a href="https://github.com/JannickDEV/lobbyguard/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JannickDEV/lobbyguard/ci.yml?branch=main&style=flat-square&labelColor=17131d&label=CI"></a>
+  <img alt="Windows 10 and 11, x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-ff9a3d?style=flat-square&labelColor=17131d&logo=windows11&logoColor=white">
+  <br>
+  <img alt="Written in Rust" src="https://img.shields.io/badge/Rust-stable-ff9a3d?style=flat-square&labelColor=17131d&logo=rust&logoColor=white">
+  <img alt="WinDivert 2.2.2" src="https://img.shields.io/badge/WinDivert-2.2.2-ff6a5f?style=flat-square&labelColor=17131d">
+  <img alt="GTA Online Legacy" src="https://img.shields.io/badge/GTA%20Online-Legacy%20PC-ff3d81?style=flat-square&labelColor=17131d">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-a097ae?style=flat-square&labelColor=17131d"></a>
+</p>
 
-It works only at the network level through the [WinDivert](https://github.com/basil00/WinDivert)
-driver. It **never opens, reads or modifies the GTA process**.
+<br>
+
+<p align="center">
+  <img src="docs/images/hero.png" alt="The lobbyguard window in Friends only mode: friends are allowed, every other player is blocked" width="100%">
+  <br>
+  <sub>Friends only mode: your friends get through, everyone else is dropped. Screenshots use sample addresses from the documentation ranges.</sub>
+</p>
+
+**lobbyguard** filters GTA Online's peer-to-peer traffic so other players can't join
+or stay in your session, while Rockstar's servers and Social Club keep working. It's a
+native Rust successor to the old Python *Guardian*, with a real desktop window, a live
+player list and Rockstar server ranges that stay up to date.
+
+It works purely at the network level through the [WinDivert](https://github.com/basil00/WinDivert)
+driver and **never opens, reads or modifies the GTA process**.
 
 > [!NOTE]
 > lobbyguard is an independent project. It is not affiliated with, endorsed by or
 > connected to Rockstar Games, Take-Two Interactive or BattlEye.
 
-## Features
+## Highlights
 
-- **Five modes, one click:** Solo, Friends only, Lock lobby, Blacklist and Open,
-  switchable while filtering runs. No restart.
-- **Rockstar stays reachable:** server ranges come from public BGP data (RIPEstat)
-  on every start, cached, with a built-in fallback. Social Club, matchmaking and
-  cloud saves keep working in every mode.
-- **Friends by name:** add friends by IP, CIDR range or hostname (dynamic DNS);
-  hostnames are re-resolved automatically.
-- **See who you're connected to:** live player table with status, type, packets
-  and sizes, plus Block / Allow / Add friend per row.
-- **Activity log** of every allow/block change, mode switch and warning.
-- **Single file:** one `lobbyguard.exe` with the WinDivert driver built in. Asks
-  for administrator rights by itself.
-- **Fails open:** if lobbyguard closes or crashes, traffic goes straight back to
-  normal. Nothing stays blocked.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>One-click modes</h3>
+      Solo, Friends only, Lock lobby, Blacklist and Open. Switch while filtering runs, no restart.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Rockstar stays reachable</h3>
+      Server ranges come from public BGP data (RIPEstat) on every start, cached, with a built-in fallback. Social Club, matchmaking and saves keep working.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>Friends by name</h3>
+      Add friends by IP, CIDR range or hostname. Dynamic DNS names are looked up again automatically.
+    </td>
+    <td valign="top">
+      <h3>See who's connected</h3>
+      Live player table with status, packets and sizes. Block, Allow or Add friend straight from a row.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>One file</h3>
+      A single <code>lobbyguard.exe</code> with the WinDivert driver built in. Asks for administrator rights by itself.
+    </td>
+    <td valign="top">
+      <h3>Fails open</h3>
+      If lobbyguard closes or crashes, traffic goes straight back to normal. Nothing stays blocked.
+    </td>
+  </tr>
+</table>
 
 ## Download
 
-1. Download `lobbyguard.exe` from the [latest release](https://github.com/JannickDEV/lobbyguard/releases/latest).
+1. Download `lobbyguard.exe` from the **[latest release](https://github.com/JannickDEV/lobbyguard/releases/latest)**.
 2. Put it in its own folder, e.g. `C:\Tools\lobbyguard\`. lobbyguard keeps its
    settings and the driver files next to the exe.
 3. Optional: compare the SHA-256 with the one on the release page:
@@ -72,7 +109,9 @@ On first start lobbyguard unpacks `WinDivert.dll` and `WinDivert64.sys` into a
 `windivert` folder next to itself (Windows can only load a driver from a file) and
 creates `config.toml`. Every setting can be changed in the app.
 
-### Getting a solo public session
+<details>
+<summary><b>Getting a solo public session</b></summary>
+<br>
 
 1. Select **Solo**.
 2. In GTA: *Online → Find New Session* (or start Online from story mode).
@@ -81,15 +120,19 @@ creates `config.toml`. Every setting can be changed in the app.
 Switching to Solo while you're already in a full lobby cuts you off from the others.
 GTA then usually drops you into an empty copy of the session or back to story mode.
 Changing mode **before** finding a new session works best.
+</details>
 
-### Playing with friends
+<details>
+<summary><b>Playing with friends</b></summary>
+<br>
 
 Have your friend join you while you're in **Open** mode, then press **Add friend** next
 to their address in the Players tab (rename them in the Friends tab). Or add them by IP
 or hostname in the Friends tab. Then select **Friends only** and find a new session;
 whoever is already alone hosts.
+</details>
 
-## The window
+## Modes
 
 | Mode | Effect |
 |---|---|
@@ -99,24 +142,44 @@ whoever is already alone hosts.
 | **Blacklist** | Allows everyone except blacklisted addresses. |
 | **Open** | No filtering. Use it to see who you're connected to. |
 
-* **Sidebar:** the mode cards, plus players and blocked players in the last two
-  minutes and packet counters.
-* **Top right:** filter status and *Start/Stop filtering*. Stopping lets all traffic through.
-* **Players:** everyone GTA exchanged player traffic with in the last 10 minutes. Per
-  row: *Block* or *Allow* (pins that address until restart), *Unpin* and *Add friend*.
-* **Friends / Blacklist:** permanent lists, saved to `config.toml`. Friends show which
-  IP their hostname currently resolves to.
-* **Activity:** every allow/block decision change, mode change and warning, filterable.
-* **Settings:** ports, start-up mode, your local network, lock window, Rockstar range
-  updates, extra ranges and more. *Save changes* applies them immediately.
-  *Local network* lists the address ranges that count as your LAN and are never
-  blocked. The default is all private ranges; most home networks only need one,
-  e.g. `192.168.0.0/16`. *Use this PC's network* fills it in from your PC's address.
+## A look around
 
-Command-line options (optional): `--mode solo|whitelist|lock|blacklist|open` and
-`--config <path>`.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/friends.png" alt="Friends tab">
+      <p><b>Friends:</b> permanent list by IP, range or hostname, with the address each name currently resolves to.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/activity.png" alt="Activity tab">
+      <p><b>Activity:</b> every allow/block change, mode switch and warning, filterable.</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/images/settings.png" alt="Settings tab">
+      <p><b>Settings:</b> ports, start-up mode, your local network ranges, lock window and Rockstar range updates. Changes apply immediately.</p>
+    </td>
+    <td valign="top">
+      <img src="docs/images/blacklist.png" alt="Blacklist tab">
+      <p><b>Blacklist:</b> addresses that are always blocked, in every mode except Open.</p>
+    </td>
+  </tr>
+</table>
+
+* **Players** shows everyone GTA exchanged player traffic with in the last 10 minutes.
+  *Block* or *Allow* pins an address until restart; *Unpin* releases it.
+* **Local network** (Settings) lists the ranges that count as your LAN and are never
+  blocked. Most home networks need only one, e.g. `192.168.0.0/16`; *Use this PC's
+  network* fills it in for you.
+* Command-line options (optional): `--mode solo|whitelist|lock|blacklist|open` and
+  `--config <path>`.
 
 ## How it works
+
+<p align="center">
+  <img src="docs/images/how-it-works.png" alt="GTA V traffic goes through lobbyguard; Rockstar, friends and LAN are allowed, everyone else is blocked" width="100%">
+</p>
 
 GTA Online sends player-to-player traffic over UDP port 6672. lobbyguard asks the
 WinDivert driver for exactly those packets (`udp.SrcPort == 6672 or udp.DstPort == 6672`),

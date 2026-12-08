@@ -20,6 +20,10 @@ prompt, build an unelevated copy into a separate folder; filtering then shows an
 $env:LOBBYGUARD_NO_MANIFEST = 1; $env:CARGO_TARGET_DIR = "target\preview"; cargo run
 ```
 
+Add `--features demo` to that command to fill the window with a made-up session
+instead of opening the driver. That's how the README screenshots are made; all
+addresses come from the documentation ranges (RFC 5737). Never ship a demo build.
+
 ## Code layout
 
 | File | Purpose |
@@ -32,6 +36,7 @@ $env:LOBBYGUARD_NO_MANIFEST = 1; $env:CARGO_TARGET_DIR = "target\preview"; cargo
 | `packet.rs`, `cidr.rs` | IPv4/UDP parsing, CIDR ranges |
 | `ranges.rs` | Rockstar range refresh from RIPEstat |
 | `config.rs` | `config.toml` load/save |
+| `demo.rs` | Sample session for screenshots (`demo` feature only) |
 | `gui.rs`, `theme.rs` | The egui window and its theme |
 
 ## Before opening a pull request

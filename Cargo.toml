@@ -17,6 +17,11 @@ path = "src/main.rs"
 # harness couldn't start unelevated. All tests live in the library.
 test = false
 
+[features]
+# Fills the window with made-up players for screenshots instead of
+# opening the driver. Never enabled in release builds.
+demo = []
+
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }

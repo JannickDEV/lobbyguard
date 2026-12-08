@@ -139,6 +139,8 @@ impl GuiApp {
             .ok()
             .and_then(|p| p.parent().map(|d| d.to_path_buf()))
             .unwrap_or_else(|| PathBuf::from("."));
+        #[cfg(feature = "demo")]
+        let config_override = config_override.or_else(|| Some(crate::demo::config_path()));
         let cfg_path = config_override.unwrap_or_else(|| exe_dir.join("config.toml"));
 
         let mut banner = None;
@@ -176,7 +178,13 @@ impl GuiApp {
         engine::spawn_friend_resolver(state.clone());
 
         let mut engine = Engine::new(state.clone());
+        #[cfg(not(feature = "demo"))]
         engine.start(&exe_dir, &cfg.ports);
+        #[cfg(feature = "demo")]
+        {
+            engine.status = engine::EngineStatus::Running;
+            crate::demo::seed(&state);
+        }
 
         Self {
             state,
@@ -195,7 +203,11 @@ impl GuiApp {
             new_block: String::new(),
             block_error: None,
             banner,
-            local_ip: detect_local_ipv4(),
+            local_ip: if cfg!(feature = "demo") {
+                Some(Ipv4Addr::new(192, 168, 178, 20))
+            } else {
+                detect_local_ipv4()
+            },
         }
     }
 
@@ -316,9 +328,13 @@ impl GuiApp {
             .show(ctx, |ui| {
                 ui.horizontal_centered(|ui| {
                     ui.label(
-                        RichText::new(self.cfg_path.display().to_string())
-                            .size(11.5)
-                            .color(FAINT),
+                        RichText::new(if cfg!(feature = "demo") {
+                            r"C:\Tools\lobbyguard\config.toml".to_string()
+                        } else {
+                            self.cfg_path.display().to_string()
+                        })
+                        .size(11.5)
+                        .color(FAINT),
                     );
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         ui.label(

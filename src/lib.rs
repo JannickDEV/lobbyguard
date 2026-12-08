@@ -14,6 +14,8 @@ compile_error!("lobbyguard only runs on Windows (it uses the WinDivert driver)."
 pub mod bundled;
 pub mod cidr;
 pub mod config;
+#[cfg(feature = "demo")]
+pub mod demo;
 pub mod engine;
 pub mod gui;
 pub mod packet;

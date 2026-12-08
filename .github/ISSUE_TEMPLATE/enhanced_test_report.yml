@@ -1,0 +1,58 @@
+name: GTA V Enhanced test report
+description: Tried lobbyguard with GTA V Enhanced? Tell us how it went, good or bad.
+title: "[Enhanced] "
+labels: [enhanced, testing]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! lobbyguard is built for GTA V Legacy, and every report helps decide whether Enhanced can be supported officially.
+        Please remove other players' IP addresses from logs and screenshots before posting.
+  - type: input
+    id: version
+    attributes:
+      label: lobbyguard version
+      description: Shown in the bottom-right corner of the window.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: overall
+    attributes:
+      label: Did it work?
+      options:
+        - "Yes, everything I tried worked"
+        - "Partly (details below)"
+        - "No"
+    validations:
+      required: true
+  - type: checkboxes
+    id: modes
+    attributes:
+      label: Modes that worked as expected
+      options:
+        - label: Solo (empty public session)
+        - label: Friends only
+        - label: Lock lobby
+        - label: Blacklist
+        - label: Open (players show up in the Players tab)
+  - type: dropdown
+    id: battleye
+    attributes:
+      label: Did BattlEye complain or block anything?
+      options:
+        - "No"
+        - "Yes (details below)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you did, what happened, any error notice or relevant Activity tab lines, and whether Social Club and matchmaking kept working.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2

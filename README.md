@@ -90,6 +90,13 @@ driver and **never opens, reads or modifies the GTA process**.
 
 Requirements: Windows 10 or 11 (x64) and administrator rights.
 
+> [!TIP]
+> **GTA V Enhanced testers wanted!** lobbyguard is built and tested for GTA V Legacy.
+> It may well work on Enhanced too, but nobody has confirmed that yet. If you play
+> Enhanced, give it a try and share how it went in a
+> [test report](https://github.com/JannickDEV/lobbyguard/issues/new?template=enhanced_test_report.yml),
+> whether it worked or not.
+
 > [!IMPORTANT]
 > **Antivirus:** WinDivert is often flagged as "potentially unwanted" because malware
 > uses it too (Defender calls it `Misleading:Win32/Malgent`). If the driver keeps
@@ -231,6 +238,7 @@ The red notice at the top of the window explains driver errors. The common ones:
   through Rockstar relay servers. That traffic comes from allowed Rockstar addresses and
   can't be filtered per player, so Solo isn't always 100 % solo.
 * **IPv4 only** (GTA Online's P2P traffic is IPv4).
+* **GTA V Enhanced** is untested so far. [Test reports](https://github.com/JannickDEV/lobbyguard/issues/new?template=enhanced_test_report.yml) are very welcome.
 
 ## Building from source
 
